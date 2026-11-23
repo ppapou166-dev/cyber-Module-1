@@ -2,6 +2,13 @@
 
 <img width="708" height="1280" alt="WhatsApp Image 2026-11-20 at 15 25 31 (1)" src="https://github.com/user-attachments/assets/fa01b888-92b1-4164-947b-9b077a9e0a28" />
 1.Bus Topology
+<img width="1179" height="553" alt="WhatsApp Image 2026-11-21 at 15 03 08" src="https://github.com/user-attachments/assets/e844aa41-67b2-4c77-b7d5-fd87b023d6b4" />
+
+
+
+
+
+
  
 Definition
 A BUS Topology is a network arrangement in which all computers are connected to on main cable called the backbone cable. Data travels along this main cable to reach the connected devices
@@ -20,8 +27,28 @@ Disadvantage:
 Definition:
 A star topology is a network arrangement in which all computers are connected to one central device, usually a switch or  a hub. All communication passes through this central device 
 Diagram  :
+<img width="1179" height="641" alt="WhatsApp Image 2026-11-21 at 15 03 07" src="https://github.com/user-attachments/assets/0d983c08-6263-4ac6-baca-1fca4000f801" />
 
-[PC1]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
                |
                |
  [PC2] ---- [SWITCH] ---- [PC3]
@@ -32,6 +59,11 @@ Diagram  :
              [PC5]
 -it the central switch fails, the entire network stops working.
 3.mesh topology
+<img width="1179" height="741" alt="WhatsApp Image 2026-11-21 at 15 27 09" src="https://github.com/user-attachments/assets/cd050bfb-ed7c-48a8-b9c2-314f50685ccb" />
+
+
+
+
  
 
 Definition:
