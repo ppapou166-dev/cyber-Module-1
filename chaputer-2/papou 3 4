@@ -1,0 +1,49 @@
+STEP 3 — Trace a real web request through encapsulation
+
+Example: Visiting https://www.google.com⁠￼
+
+STEP 3 — Trace a real web request through encapsulation
+
+Website visited: https://www.google.com
+
+1. Data: My browser creates an HTTP request to access the website.
+2. Segment (Transport Layer): TCP adds a header containing port numbers to the data.
+3. Packet (Network Layer): IP adds source and destination IP addresses.
+4. Frame (Data Link Layer): Ethernet or Wi-Fi adds MAC addresses.
+5. Bits (Physical Layer): The frame is converted into bits and transmitted over the network.
+
+STEP 4 — Diagram the three-way handshake
+
+TCP Three-Way Handshake
+
+Tu peux dessiner ce schéma dans ton cahier :
+
+My Computer (Client)
+
+Source
+
+1. SYN →
+
+Client requests a connection
+
+Web Server (Google)
+
+Destination
+
+2. ← SYN-ACK
+
+Server accepts and responds
+
+3. SYN ← ACK →
+
+Client acknowledges; connection established
+
+STEP 4 — Diagram the three-way handshake
+
+My Computer (Client)                         Web Server (Google)
+
+1. SYN  —————————––>
+2. SYN-ACK  <—————————
+3. ACK  —————————––>
+
+The TCP three-way handshake establishes a connection between the client and the server before data is transmitted.
