@@ -1,0 +1,20 @@
+(a) An unplugged cable — Layer 1: Physical.
+
+(b) A PC in the wrong VLAN — Layer 2: Data Link.
+
+(c) A PC with the wrong default gateway — Layer 3: Network.
+
+(d) A firewall blocks TCP port 443 — Layer 4: Transport.
+
+(e) The web server returns “404 Not Found” — Layer 7: Application.
+
+(f) Unsupported encryption format — Layer 6: Presentation.
+
+Pour comprendre en français
+
+* (a) Layer 1 – Physical : câble débranché.
+* (b) Layer 2 – Data Link : mauvais VLAN.
+* (c) Layer 3 – Network : mauvaise passerelle par défaut (Default Gateway).
+* (d) Layer 4 – Transport : port TCP 443 bloqué par un firewall.
+* (e) Layer 7 – Application : erreur 404, page introuvable.
+* (f) Layer 6 – Presentation : format de chiffrement non pris en charge.
