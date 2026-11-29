@@ -1,0 +1,76 @@
+[23:00, 11/29/2026] Eli_dirdan: Exercise 2.1 — Networked App
+
+App chosen: Web Browser
+
+1. How do you interact with it?
+I type a URL in the address bar and click links to browse websites.
+
+2. Compression/encryption?
+Yes, HTTPS encrypts data using TLS. Images and other files may also be compressed.
+
+3. Simplex, half or full duplex?
+Full-duplex — both sides can send and receive data at the same time.
+
+4. Transport protocol?
+TCP (port 443). Newer websites may also use UDP through QUIC.
+
+5. Your IP address?
+My IP address is (write your IPv4 address here).
+
+6. Wired or wireless?
+Wireless — Wi-Fi (802.11).
+
+Pour compléter la question 5 (IP Address)
+
+Sur ton ordinateur Windows :
+
+* Appuie sur Windows + R.
+* Tape cmd.
+* Appuie sur Enter.
+* Tape ipconfig.
+* Cherche IPv4 Address sous ton adaptateur Wi-Fi.
+
+Tu peux recopier les 6 réponses ci-dessus pour ton Exercise 2.1.
+
+Si tu veux, je peux aussi t’accompagner dans la suite de ton module Networking, exercice par exercice. 😊
+[23:01, 11/29/2026] Eli_dirdan: Voici exactement la réponse à “Draw the OSI stack from memory”. Tu peux la dessiner dans ton cahier sous forme de 7 rectangles superposés.
+
+OSI Stack (Top to Bottom)
+
+7 — APPLICATION
+
+PDU: Data
+
+6 — PRESENTATION
+
+PDU: Data
+
+5 — SESSION
+
+PDU: Data
+
+4 — TRANSPORT
+
+PDU: Segment (TCP) / Datagram (UDP)
+
+3 — NETWORK
+
+PDU: Packet
+
+2 — DATA LINK
+
+PDU: Frame
+
+1 — PHYSICAL
+
+PDU: Bits
+
+À recopier dans ton devoir
+
+7. Application — Data
+8. Presentation — Data
+9. Session — Data
+10. Transport — Segment / Datagram
+11. Network — Packet
+12. Data Link — Frame
+13. Physical — Bits
