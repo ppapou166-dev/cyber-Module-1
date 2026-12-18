@@ -9,3 +9,23 @@ A CNAME record maps one domain name to another domain name (an alias).
 An MX record identifies the mail servers responsible for receiving emails for a domain.
 1. What is the purpose of nslookup?
 It is a command-line tool used to query DNS servers and retrieve DNS information.
+
+
+Stpe 2
+
+1. What does nslookup www.wiley.com do?
+It asks the DNS server for the IP address of www.wiley.com.
+1. What does nslookup -q=cname www.wiley.com do?
+It checks whether www.wiley.com is an alias (CNAME) for another domain name.
+1. What does nslookup -q=mx wiley.com do?
+It identifies the mail servers responsible for receiving emails for wiley.com.
+1. What is an A record?
+An A record maps a domain name to an IPv4 address.
+1. What is a CNAME record?
+A CNAME record maps one domain name to another domain name.
+1. What is an MX record?
+An MX record identifies the mail servers that receive emails for a domain.
+1. What does "Non-authoritative answer" mean?
+It means the DNS response comes from a cached result or another DNS server rather than directly from the domain's authoritative DNS server.
+1. What is DNS?
+DNS (Domain Name System) translates domain names into IP addresses.
