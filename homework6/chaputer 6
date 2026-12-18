@@ -1,1 +1,11 @@
-
+stpe 
+What is DNS?
+DNS (Domain Name System) translates domain names into IP addresses.
+1. What is an A record?
+An A record maps a domain name to an IPv4 address.
+1. What is a CNAME record?
+A CNAME record maps one domain name to another domain name (an alias).
+1. What is an MX record?
+An MX record identifies the mail servers responsible for receiving emails for a domain.
+1. What is the purpose of nslookup?
+It is a command-line tool used to query DNS servers and retrieve DNS information.
