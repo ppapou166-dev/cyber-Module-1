@@ -1,4 +1,5 @@
-stpe 
+1 stpe 
+
 What is DNS?
 DNS (Domain Name System) translates domain names into IP addresses.
 1. What is an A record?
@@ -29,3 +30,58 @@ An MX record identifies the mail servers that receive emails for a domain.
 It means the DNS response comes from a cached result or another DNS server rather than directly from the domain's authoritative DNS server.
 1. What is DNS?
 DNS (Domain Name System) translates domain names into IP addresses.
+
+
+Stpe3
+Four hosts connected to a HUB:
+Collision domains: 1
+Broadcast domains: 1
+1. Four hosts connected to a SWITCH:
+Collision domains: 4
+Broadcast domains: 1
+1. A SWITCH connected to a ROUTER, splitting hosts into two networks:
+Collision domains: One per switch port.
+Broadcast domains: 2 (one per router interface
+
+stpe 4
+
+1. Data: HTTP GET request (Application Layer).
+2. Segment: Add TCP header – source port 51422 to destination port 80 (Transport Layer).
+3. Packet: Add IP header – source IP address and destination IP address (Network Layer).
+4. Frame: Add Ethernet header (MAC addresses) and FCS trailer (Data Link Layer).
+5. Bits: 1s and 0s transmitted over the wire or radio (Physical Layer).
+
+stpe 5
+
+Part 1: Services and Ports
+
+* SSH – 22
+* DNS – 53
+* DHCP – 67/68
+* HTTPS – 443
+* SMB – 445
+* Syslog – 514
+* LDAPS – 636
+* SQL Server – 1433
+* RDP – 3389
+* SIP – 5060/5061
+
+Part 2: Ports and Protocols
+
+* 21 – FTP
+* 23 – Telnet
+* 25 – SMTP
+* 69 – TFTP
+* 123 – NTP
+* 161 – SNMP
+* 389 – LDAP
+* 445 – SMB
+* 587 – SMTP Submission (SMTPS)
+* 3389 – RDP
+
+Part 3: IPsec
+
+* ESP: Encrypts data and can also authenticate.
+* AH: Only authenticates and ensures integrity (no encryption).
+* IKE: Establishes security associations and exchanges keys.
+
