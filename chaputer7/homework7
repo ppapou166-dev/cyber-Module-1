@@ -78,3 +78,40 @@ The public IP address is different from the private IP address because the route
 4. Conclusion
 
 A private IP address identifies a device within a local network, while a public IP address identifies the network to external internet services. NAT allows multiple devices to share one public IP address.
+stpe 3
+
+(a) Shorten the IPv6 address:
+
+2001:db8::ff00:42:8329
+
+(b) Classify the IPv6 addresses:
+
+* fe80::1 — Link-local address.
+* 2001:db8::5 — Global unicast address (documentation range).
+* ff02::1 — Multicast address (all nodes on the local link).
+* ::1 — Loopback address.
+
+(c) Is your computer running dual stack?
+
+If your computer’s ipconfig output shows both an IPv4 address and an IPv6 address (starting with fe80::), then it is running dual stack.
+
+If it also shows an IPv6 address starting with 2 or 3, it has a global IPv6 address provided by your ISP.
+stpe 4
+Using the Class B IP address 172.16.0.0:
+
+* IP Address: 172.16.0.0
+* Class: B
+* Default Subnet Mask: 255.255.0.0
+* CIDR Notation: /16
+
+Network Address: 172.16.0.0
+
+Broadcast Address: 172.16.255.255
+
+Valid Host Range: 172.16.0.1 – 172.16.255.254
+
+Number of Valid Hosts:
+
+2^{16}-2 = 65,534
+
+Explanation: The network address has all host bits set to 0, while the broadcast address has all host bits set to 1. The valid host range includes all addresses between the network and broadcast addresses.
