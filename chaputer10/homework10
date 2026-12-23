@@ -91,3 +91,104 @@ If PC0 can reach R2 but cannot reach PC1, check that PC1’s default gateway is:
 4. Conclusion
 
 R1 uses a static route to reach network 192.168.2.0/24, while R2 uses a default route to forward traffic to R1. The ping command verifies connectivity between PC0 and PC1.
+stpe3
+1. Check EIGRP Neighbours
+
+Enter this command on the router:
+
+show ip eigrp neighbors
+
+Expected result:
+
+* One neighbour: 10.0.12.2
+* Interface: GigabitEthernet0/1
+
+2. Check the Routing Table on R1
+
+Enter:
+
+show ip route
+
+Expected route:
+
+D 192.168.2.0/24 [90/3072] via 10.0.12.2
+
+Explanation:
+
+* D = EIGRP
+* 90 = Administrative Distance (AD)
+* 3072 = EIGRP metric
+* 10.0.12.2 = Next-hop address
+
+The previous static route (S) should disappear and be replaced by the EIGRP route (D).
+
+3. Check the Routing Table on R2
+
+The default static route (S*) should disappear and be replaced by:
+
+D 192.168.1.0/24 [90/3072] via 10.0.12.1
+
+4. Test Connectivity
+
+From PC0, run:
+
+ping 192.168.2.10
+
+Expected result: Successful ping
+
+5. If There Is No EIGRP Neighbour
+
+Check that:
+
+* Both routers use the same AS number (100).
+* Both routers have a network command covering the 10.0.12.0/30 link.
+stpe4
+1. Verify OSPF Neighbours
+
+Command:
+
+show ip ospf neighbor
+
+Expected result: R2 appears in the FULL state, confirming that OSPF is working.
+
+2. Check the Routing Table
+
+Command:
+
+show ip route
+
+Expected result:
+
+D 192.168.2.0/24 [90/3072]
+
+The route still shows D (EIGRP), not O (OSPF).
+
+3. Check Routing Protocols
+
+Command:
+
+show ip protocols
+
+Expected result:
+
+* EIGRP AS 100
+* OSPF process 1
+
+Both routing protocols are running.
+
+4. Why Didn’t OSPF Take Over?
+
+Answer:
+
+OSPF knows the route with a metric (cost) of 2, but EIGRP has a lower Administrative Distance (AD) of 90 compared to OSPF’s 110. The router compares Administrative Distance before comparing metrics, so EIGRP wins.
+
+* EIGRP AD = 90
+* OSPF AD = 110
+* EIGRP metric = 3072
+* OSPF metric = 2
+
+The two metrics cannot be compared because they measure different things.
+
+5. Conclusion
+
+Adding OSPF after EIGRP does not automatically make OSPF the preferred route. EIGRP remains active because it has a lower Administrative Distance. Running both protocols also increases CPU and bandwidth usage.
