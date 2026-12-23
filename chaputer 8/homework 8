@@ -1,0 +1,47 @@
+[15:58, 12/23/2026] Eli_dirdan: 1. How many subnets?
+A Class C network normally uses /24.
+The new subnet mask is /28.
+Borrowed bits = 28 − 24 = 4
+Number of subnets = ￼
+2. How many usable hosts per subnet?
+Host bits = 32 − 28 = 4
+Total addresses = ￼
+Usable hosts = 16 − 2 = 14
+We subtract 2 for the network address and broadcast address.
+3. What is the block size?
+Subnet mask:
+255.255.255.240
+Calculation:
+256 − 240 = 16
+4. First four subnets and the last subnet
+[15:59, 12/23/2026] Eli_dirdan: Subnet Valid host range Broadcast
+192.168.50.0 .1 – .14 .15
+192.168.50.16 .17 – .30 .31
+192.168.50.32 .33 – .46 .47
+192.168.50.48 .49 – .62 .63
+192.168.50.240 .241 – .254 .255
+5. Which subnet contains host 192.168.50.100?
+The block size is 16.
+Count in increments of 16:
+0
+16
+32
+48
+64
+80
+96
+112
+The address 100 falls between 96 and 112.
+Therefore:
+Network address: 192.168.50.96
+First usable host: 192.168.50.97
+Last usable host: 192.168.50.110
+Broadcast address: 192.168.50.111
+
+  Question Correct answer
+Number of subnets 16
+Usable hosts per subnet 14
+Block size 16
+First four subnets 0, 16, 32, 48
+Last subnet 240
+Subnet containing .100 192.168.50.96/28
