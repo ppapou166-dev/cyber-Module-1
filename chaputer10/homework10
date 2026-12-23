@@ -1,1 +1,56 @@
+[17:19, 12/23/2026] Eli_dirdan: A — Three sources, same prefix
 
+The router receives 192.168.77.0/24 from three routing protocols.
+
+Routing preference (lowest AD first):
+
+* Internal EIGRP — AD 90
+* OSPF — AD 110
+* Internal BGP — AD 200
+
+Winner: Internal EIGRP
+
+Explanation: OSPF’s cost of 10 does not help because Administrative Distance (AD) is compared first. Metrics are only compared between routes with the same AD.
+
+B — Add two more routes
+
+The router now has:
+
+* 192.168.77.0/24 — Internal EIGRP
+* 192.168.77.0/25 — Static route
+* 0.0.0.0/0 — Default route
+
+Which route is selected?
+
+Destination IP	Selected route	Reason
+192.168.77.20	192.168.77.0/25	Longest prefix match
+192.168.77.200	192.168.77.0/24	Falls outside the /25 range
+8.8.8.8	0.0.0.0/0	Default route
+
+Final conclusion
+
+Routers select routes using this order:
+
+* Longest Prefix Match — most specific network first.
+* Administrative Distance (AD) — lowest value wins.
+* Metric — lowest metric wins when comparing routes from the same routing protocol.
+[17:20, 12/23/2026] Eli_dirdan: Answer: Route Selection
+
+The router uses the Longest Prefix Match rule.
+
+1. Destination: 192.168.77.20
+
+* Selected route: Static route 192.168.77.0/25.
+* Reason: The /25 network covers addresses from 192.168.77.0 to 192.168.77.127.
+
+2. Destination: 192.168.77.200
+
+* Selected route: EIGRP route 192.168.77.0/24.
+* Reason: The address is outside the /25 range but inside the /24 network.
+
+3. Destination: 8.8.8.8
+
+* Selected route: Default route 0.0.0.0/0.
+* Reason: No more specific route matches this destination.
+
+Conclusion: All three routes are installed because they have different prefixes. The router forwards each packet using the most specific matching route (Longest Prefix Match).
