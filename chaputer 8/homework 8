@@ -1,4 +1,5 @@
-[15:58, 12/23/2026] Eli_dirdan: 1. How many subnets?
+stpe 1
+1. How many subnets?
 A Class C network normally uses /24.
 The new subnet mask is /28.
 Borrowed bits = 28 − 24 = 4
@@ -45,3 +46,37 @@ Block size 16
 First four subnets 0, 16, 32, 48
 Last subnet 240
 Subnet containing .100 192.168.50.96/28
+stpe 2
+127.0.0.1 fails: The computer's own TCP/IP software is broken.
+Your own IP fails: There is a problem with the network adapter, its driver, or its IP configuration.
+The default gateway fails: There is a local network problem, such as the cable, Wi-Fi, switch, gateway, or incorrect IP/subnet mask.
+Only 8.8.8.8 fails: The LAN is working, but the problem is beyond the router, possibly the ISP connection or remote host. If 8.8.8.8 works but websites do not load by name, the problem is likely DNS.
+
+stpe 3
+
+My PC has a private IP address (192.168.x.x), while websites see a public IP address. They are different because the router translates private IP addresses into a public IP address to access the Internet. My home router most likely uses PAT (Port Address Translation) because all devices share one public IP address, and the router uses port numbers to distinguish between their connections.
+
+stpe 4
+27 (255.255.255.224)
+/27 provides 8 subnets, with 30 usable hosts per subnet.
+/28 provides 16 subnets but only 14 hosts, which is insufficient.
+/26 provides 62 hosts but only 4 subnets, which is insufficient.
+
+stpe 5
+Host ranges and broadcast addresses
+1. Sales (/26)
+Host range: 192.168.10.1 – 192.168.10.62
+Broadcast: 192.168.10.63
+2. Support (/27)
+Host range: 192.168.10.65 – 192.168.10.94
+Broadcast: 192.168.10.95
+3. Lab (/28)
+Host range: 192.168.10.97 – 192.168.10.110
+Broadcast: 192.168.10.111
+4. Router-to-router link (/30)
+Host range: 192.168.10.113 – 192.168.10.114
+Broadcast: 192.168.10.115
+
+
+
+
