@@ -1,1 +1,17 @@
-
+stpe1 
+Address Frame 1 (Host A → Router) Frame 2 (Router → Host B)
+Source MAC Host_A NIC Router Eth1
+Destination MAC Router Eth0 Host_B NIC
+Source IP ⭕ 172.16.10.2 ⭕ 172.16.10.2
+Destination IP ⭕ 172.16.20.2 ⭕ 172.16.20.2
+What stays the same?
+⭕ Circle these values:
+Source IP: 172.16.10.2
+Destination IP: 172.16.20.2
+What changes?
+Underline these values:
+Source MAC: Host_A NIC → Router Eth1
+Destination MAC: Router Eth0 → Host_B NIC
+stpe2
+The routing table shows how my computer sends data to different networks. It uses the most specific matching route to determine where packets should go.
+The default route (Destination: 0.0.0.0) is used when no more specific route exists. It sends traffic to my default gateway (router), which forwards the packets to other networks or the Internet.
