@@ -1,1 +1,53 @@
+stpe1
 
+1. Windows Command
+
+Open Command Prompt and type:
+
+ipconfig /all
+
+This command displays:
+
+* IP address
+* Subnet mask
+* Default gateway
+* DNS servers
+* MAC address (Physical Address)
+* DHCP lease information
+
+2. If You See a 169.254.x.x Address
+
+Answer: This is an APIPA (Automatic Private IP Addressing) address.
+
+It means the computer requested an IP address but did not receive a response from the DHCP server.
+
+Solution:
+
+* Check the network cable or Wi-Fi connection.
+* Make sure the DHCP server is working.
+* Run:
+
+ipconfig /renew
+
+3. Mac/Linux Commands
+
+Use either:
+
+ifconfig
+
+or
+
+ip addr
+
+4. Check Your Answer: Common IP Addresses
+
+IP address	Description
+192.168.1.23	Private Class C address
+10.x.x.x	Private Class A range
+172.16.x.x – 172.31.x.x	Private Class B range
+169.254.x.x	APIPA – DHCP failed
+127.0.0.1	Loopback address (localhost)
+
+5. Conclusion
+
+The ipconfig /all command helps identify a computer’s network configuration, including its IP address, gateway, DNS and MAC address. A 169.254.x.x address usually indicates a DHCP communication problem.
