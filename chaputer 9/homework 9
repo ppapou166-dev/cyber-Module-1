@@ -16,7 +16,15 @@ stpe2
 The routing table shows how my computer sends data to different networks. It uses the most specific matching route to determine where packets should go.
 The default route (Destination: 0.0.0.0) is used when no more specific route exists. It sends traffic to my default gateway (router), which forwards the packets to other networks or the Internet.
 stpe 3
-
+I used the command tracert 8.8.8.8 on Windows to trace the route to Google's DNS server.
+Number of hops: Depends on the results displayed by my computer.
+What stayed the same: The destination IP address (8.8.8.8).
+What changed: The IP address of each responding router and the response times (milliseconds).
+Explanation: Tracert identifies each router by sending packets with increasing TTL (Time To Live) values. Each router decreases the TTL by one, and when it reaches zero, the router sends a response back, allowing tracert to identify that hop.
+Command used:
+tracert 8.8.8.8
+stpe4
+The destination IP address 10.10.10.29 falls within the valid host range of the 10.10.10.16/28 subnet (10.10.10.17–10.10.10.30). Therefore, FastEthernet0/0 will handle the packet.
 
 
 
