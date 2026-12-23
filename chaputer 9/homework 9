@@ -15,3 +15,11 @@ Destination MAC: Router Eth0 → Host_B NIC
 stpe2
 The routing table shows how my computer sends data to different networks. It uses the most specific matching route to determine where packets should go.
 The default route (Destination: 0.0.0.0) is used when no more specific route exists. It sends traffic to my default gateway (router), which forwards the packets to other networks or the Internet.
+stpe 3
+
+
+
+
+
+
+
