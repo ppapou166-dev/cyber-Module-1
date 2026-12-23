@@ -51,3 +51,30 @@ IP address	Description
 5. Conclusion
 
 The ipconfig /all command helps identify a computer’s network configuration, including its IP address, gateway, DNS and MAC address. A 169.254.x.x address usually indicates a DHCP communication problem.
+
+stpe2
+
+1. Find Your Public IP Address
+
+Visit:
+
+https://whatismyipaddress.com⁠￼
+
+Your public IP address is assigned to your router by your Internet Service Provider (ISP).
+
+2. Classify Your Public IP Address
+
+* Example: 102.x.x.x or 41.x.x.x
+* Class: Usually Class A.
+* Type: Public IP address.
+* It is not part of the private RFC 1918 address ranges.
+
+3. Why Is It Different From Your Private IP Address?
+
+Answer:
+
+The public IP address is different from the private IP address because the router uses Network Address Translation (NAT) or Port Address Translation (PAT) to translate private IP addresses into one public IP address when accessing the internet.
+
+4. Conclusion
+
+A private IP address identifies a device within a local network, while a public IP address identifies the network to external internet services. NAT allows multiple devices to share one public IP address.
