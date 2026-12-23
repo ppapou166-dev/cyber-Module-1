@@ -192,3 +192,101 @@ The two metrics cannot be compared because they measure different things.
 5. Conclusion
 
 Adding OSPF after EIGRP does not automatically make OSPF the preferred route. EIGRP remains active because it has a lower Administrative Distance. Running both protocols also increases CPU and bandwidth usage.
+stpe5
+
+1. Step 5a – Configure a Static Route
+
+Expected routing table entry:
+
+S 192.168.2.0/24 [1/0]
+
+Explanation: The static route has an Administrative Distance (AD) of 1, which is lower than EIGRP (90) and OSPF (110). Therefore, the static route wins.
+
+2. Step 5b – Configure a Floating Static Route
+
+Expected routing table entry:
+
+D 192.168.2.0/24 [90/3072]
+
+Explanation: The floating static route has an AD of 130, so EIGRP (AD 90) is preferred. The static route remains in the running configuration but is not installed in the routing table.
+
+3. Step 5c – Remove EIGRP and Then OSPF
+
+Expected sequence:
+
+1. After removing EIGRP:
+
+O 192.168.2.0/24 [110/2]
+
+2. After removing OSPF:
+
+S 192.168.2.0/24 [130/0]
+
+Explanation: OSPF takes over when EIGRP is removed. The floating static route takes over when OSPF is also removed.
+
+4. Important Rule
+
+The router selects the route with the lowest Administrative Distance (AD) for the same destination network.
+
+Route type	Administrative Distance
+Static route	1
+Internal EIGRP	90
+OSPF	110
+Floating static route	130
+
+5. Final Conclusion
+
+* Static route (AD 1) wins first.
+* EIGRP (AD 90) wins over OSPF and floating static.
+* OSPF (AD 110) becomes active when EIGRP is removed.
+* Floating static (AD 130) becomes active when both EIGRP and OSPF are removed.
+stpe6
+
+1. Step 5a – Configure a Static Route
+
+Expected routing table entry:
+
+S 192.168.2.0/24 [1/0]
+
+Explanation: The static route has an Administrative Distance (AD) of 1, which is lower than EIGRP (90) and OSPF (110). Therefore, the static route wins.
+
+2. Step 5b – Configure a Floating Static Route
+
+Expected routing table entry:
+
+D 192.168.2.0/24 [90/3072]
+
+Explanation: The floating static route has an AD of 130, so EIGRP (AD 90) is preferred. The static route remains in the running configuration but is not installed in the routing table.
+
+3. Step 5c – Remove EIGRP and Then OSPF
+
+Expected sequence:
+
+1. After removing EIGRP:
+
+O 192.168.2.0/24 [110/2]
+
+2. After removing OSPF:
+
+S 192.168.2.0/24 [130/0]
+
+Explanation: OSPF takes over when EIGRP is removed. The floating static route takes over when OSPF is also removed.
+
+4. Important Rule
+
+The router selects the route with the lowest Administrative Distance (AD) for the same destination network.
+
+Route type	Administrative Distance
+Static route	1
+Internal EIGRP	90
+OSPF	110
+Floating static route	130
+
+5. Final Conclusion
+
+* Static route (AD 1) wins first.
+* EIGRP (AD 90) wins over OSPF and floating static.
+* OSPF (AD 110) becomes active when EIGRP is removed.
+* Floating static (AD 130) becomes active when both EIGRP and OSPF are removed.
+
+Note: If PC0 cannot ping PC1 at the end, restore R1’s EIGRP configuration from Step 3 because R2 may have lost its route back to network 192.168.1.0/24.
