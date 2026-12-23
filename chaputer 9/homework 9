@@ -25,6 +25,45 @@ Command used:
 tracert 8.8.8.8
 stpe4
 The destination IP address 10.10.10.29 falls within the valid host range of the 10.10.10.16/28 subnet (10.10.10.17–10.10.10.30). Therefore, FastEthernet0/0 will handle the packet.
+stpe5
+* PC1 receives IP address: 192.168.1.11
+* PC2 receives IP address: 192.168.1.12
+* Subnet mask: 255.255.255.0
+* Default gateway: 192.168.1.1
+* DNS server: 8.8.8.8
+
+Command to verify DHCP assignments on R1:
+
+show ip dhcp binding
+
+If a PC displays 169.254.x.x:
+
+* Check that the router interface is up.
+* Check that all cables show green.
+* Click DHCP again on the PC.
+stpe6
+1. Command to delete the static route (Windows):
+
+route delete 10.0.0.0
+
+For Mac/Linux:
+
+sudo ip route del 10.0.0.0/24
+
+2. Expected result:
+
+* After adding the route, a new entry appears:
+    * Destination: 10.0.0.0
+    * Netmask: 255.255.255.0
+    * Gateway: Your router’s IP address.
+* After deleting the route, the entry disappears.
+
+3. Purpose of the practical steps:
+
+* Step 2 – Routing table: Shows that your computer has connected networks and a default route.
+* Step 3 – Tracert: Shows the path across the internet through different routers.
+* Step 5 – Router lab: Demonstrates how a router connects two networks using IP addresses.
+* Step 6 – Static route: Demonstrates how to manually add and remove a network route.
 
 
 
