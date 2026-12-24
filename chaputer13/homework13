@@ -1,1 +1,542 @@
 
+STEP 1: Connect with Remote Desktop
+
+1. What is Remote Desktop (RDP)?
+
+Remote Desktop Protocol (RDP) allows you to connect to another computer and control it remotely.
+
+For example, you are sitting in front of Computer A, but you want to access Computer B. RDP allows you to see and control Computer B from Computer A.
+
+There are two important terms:
+
+* Host: The computer you want to connect to.
+* Client: The computer you use to connect to the host.
+
+2. What do you need for an RDP connection?
+
+You need:
+
+* A host computer.
+* A client computer.
+* The host’s IP address or computer name.
+* A valid username and password.
+* Remote Desktop enabled on the host.
+* TCP port 3389.
+
+Important: The host must run Windows Pro, Education or Enterprise to accept incoming RDP connections. Windows Home can act as a client, but cannot accept incoming RDP connections using the built-in Remote Desktop feature.
+
+3. How to enable Remote Desktop
+
+On the host computer:
+
+* Open Settings.
+* Select System.
+* Click Remote Desktop.
+* Turn Remote Desktop On.
+* Click Confirm.
+* Keep Network Level Authentication (NLA) enabled.
+* Note the Remote Desktop port: 3389.
+
+4. How to find your IP address
+
+Open Command Prompt and type:
+
+ipconfig
+
+Look for the IPv4 Address.
+
+This is the IP address you can use to connect to the host on the same network.
+
+5. How to connect from the client
+
+* Press Windows + R.
+* Type mstsc.
+* Press Enter.
+* Enter the host’s IP address.
+* Click Connect.
+* Enter the host’s username and password.
+* Accept the certificate warning if you have verified that the computer name is correct.
+
+You should now see the host’s desktop on your client computer.
+
+6. What is Network Level Authentication (NLA)?
+
+NLA is an additional security feature.
+
+It requires the user to prove their identity before the remote desktop session starts.
+
+Why is it important?
+
+It prevents unauthorized users from accessing the computer without valid credentials.
+
+7. What does TCP Port 3389 mean?
+
+TCP port 3389 is the default port used by Remote Desktop Protocol.
+
+Remember:
+
+* RDP = Remote Desktop Protocol.
+* TCP = Transmission Control Protocol.
+* Port 3389 = Default RDP port.
+
+8. What is an In-band connection?
+
+An in-band connection means that remote access travels through the same network infrastructure used for normal communication.
+
+For example, if the network goes down, the RDP connection also stops working.
+
+9. What is a GUI?
+
+GUI means Graphical User Interface.
+
+It allows you to interact with a computer using:
+
+* Windows.
+* Icons.
+* Menus.
+* A mouse and keyboard.
+
+RDP is a GUI remote-access method because you can see and control the remote computer’s desktop.
+
+Final answers to write in English
+
+Important – Step 1
+
+1. What is RDP?
+
+Remote Desktop Protocol (RDP) allows a user to connect to and control another computer remotely.
+
+2. What is a host?
+
+The host is the computer you connect to.
+
+3. What is a client?
+
+The client is the computer you connect from.
+
+4. What does RDP need?
+
+RDP requires a host, a client, an IP address, valid credentials, Remote Desktop enabled and TCP port 3389.
+
+5. Which Windows editions support incoming Remote Desktop connections?
+
+Windows Pro, Education and Enterprise.
+
+6. Can Windows Home accept incoming RDP connections?
+
+No. Windows Home can connect to another computer but cannot accept incoming connections using the built-in Remote Desktop feature.
+
+7. What is the default RDP port?
+
+TCP port 3389.
+
+8. What is NLA?
+
+Network Level Authentication verifies the user’s credentials before starting a remote desktop session.
+
+9. What is an in-band connection?
+
+An in-band connection uses the same network infrastructure as normal network traffic.
+
+10. Why is RDP called a GUI method?
+
+Because it allows users to see and interact with another computer’s desktop using a graphical interface.
+
+11. Why should you turn Remote Desktop off after the exercise?
+
+Because an open RDP port can be a security risk and a potential target for attackers.
+
+Troubleshooting: If RDP doesn’t connect
+
+Error	Possible solution
+Remote Desktop can’t connect	Check the IP address, network connection and whether RDP is enabled.
+Credentials did not work	Check the username and password.
+Host is unavailable	Make sure the host computer is switched on and not asleep.
+
+Quick revision for your exam
+
+Remember these 7 important facts
+
+RDP
+
+Remote Desktop Protocol
+
+3389
+
+Default TCP port
+
+Host
+
+Computer you connect to
+
+Client
+
+Computer you connect from
+
+NLA
+
+Authentication before connection
+
+GUI
+
+Graphical User Interface
+
+In-band
+
+Uses the normal network
+
+Test yourself – Mini exam
+
+5 questions
+
+0/5 answered
+
+1. Which TCP port does RDP use by default?
+
+21
+
+80
+
+3389
+
+443
+
+2. Which computer is the host?
+
+The computer you connect from
+
+The computer you connect to
+
+The Wi-Fi router
+
+The client
+
+3. Which Windows edition cannot accept incoming built-in RDP connections?
+
+Windows Pro
+
+Windows Enterprise
+
+Windows Education
+
+Windows Home
+
+4. What does NLA do?
+
+Improves Wi-Fi speed
+
+Checks credentials before the session starts
+
+Changes the IP address
+
+Blocks TCP 3389
+
+5. Why should you turn off RDP after the exercise?
+
+To improve screen brightness
+
+To reduce security risks
+
+To increase Wi-Fi speed
+
+To change the SSID
+
+Check my answer
+
+
+stpe 2a -2e
+
+1. Build your network in Packet Tracer
+
+You need:
+
+* One Cisco router (R1).
+* One PC (Admin PC).
+* One Ethernet cable connecting the PC to the router.
+* One console cable connecting the PC to the router.
+
+You will use the console cable to configure the router.
+
+2. Configure the router using the console
+
+Open the PC, select Desktop → Terminal, and enter the following configuration commands.
+
+enable
+configure terminal
+hostname R1
+interface gigabitEthernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+ip domain-name lab.local
+username admin secret Cisco123
+enable secret Class123
+crypto key generate rsa
+
+When asked for the RSA key size, enter:
+
+1024
+
+Then continue:
+
+ip ssh version 2
+line vty 0 4
+login local
+transport input ssh
+end
+
+Explanation:
+
+* hostname R1 gives the router its name.
+* ip address assigns an IP address to the router.
+* username admin secret Cisco123 creates a login account.
+* enable secret Class123 protects privileged access.
+* crypto key generate rsa creates encryption keys for SSH.
+* ip ssh version 2 enables SSH version 2.
+* login local requires a local username and password.
+* transport input ssh allows SSH and blocks Telnet.
+
+3. Verify your configuration
+
+Enter:
+
+show ip interface brief
+
+You should see:
+
+* GigabitEthernet0/0
+* IP address: 192.168.1.1
+* Status: up
+* Protocol: up
+
+Then enter:
+
+show ip ssh
+
+Expected result:
+
+SSH Enabled - version 2.0
+
+This confirms that SSH is working.
+
+4. Test SSH and Telnet (Step 2D)
+
+On the PC, open:
+
+Desktop → Command Prompt
+
+First, enter:
+
+ssh -l admin 192.168.1.1
+
+Enter the password:
+
+Cisco123
+
+You should successfully connect to the router.
+
+To access privileged mode, enter:
+
+enable
+
+Password:
+
+Class123
+
+Now test Telnet:
+
+telnet 192.168.1.1
+
+Expected result
+
+SSH works, but Telnet is refused.
+
+Why?
+
+* SSH uses TCP port 22 and encrypts the communication, including passwords.
+* Telnet uses TCP port 23 and sends information without encryption.
+* The router is configured with transport input ssh, so Telnet connections are rejected.
+
+Both SSH and Telnet are in-band management methods because they use the network connection.
+
+5. Break the network but keep the console (Step 2E)
+
+Return to the router’s Terminal (console) window.
+
+Enter:
+
+enable
+configure terminal
+interface gigabitEthernet 0/0
+shutdown
+end
+
+This disables the router’s network interface.
+
+Now return to the PC’s Command Prompt.
+
+Try connecting or pinging the router:
+
+ping 192.168.1.1
+
+Expected result
+
+The SSH connection stops working because the network interface is disabled.
+
+However, the console connection remains operational.
+
+To restore the network, return to the console and enter:
+
+enable
+configure terminal
+interface gigabitEthernet 0/0
+no shutdown
+end
+
+6. Answers to the questions – ready for your assignment
+
+Question 1: What is SSH?
+
+SSH (Secure Shell) is a secure remote-management protocol that encrypts communication between a client and a network device. It uses TCP port 22.
+
+Question 2: Why was Telnet refused?
+
+Telnet was refused because the router was configured to accept SSH connections only using the command transport input ssh.
+
+Question 3: What is the difference between SSH and Telnet?
+
+SSH encrypts usernames, passwords and data, while Telnet sends information in plain text without encryption.
+
+Question 4: What is in-band management?
+
+In-band management is the process of managing a network device through the normal network connection. SSH is an example.
+
+Question 5: What is out-of-band management?
+
+Out-of-band management uses a separate management connection, such as a console cable, to access a device independently of the normal network.
+
+Question 6: Why did the console connection survive when SSH stopped working?
+
+The SSH connection was in-band and depended on the network interface. When the interface was disabled, SSH stopped working. The console connection was out-of-band because it used a separate console cable, so it continued working.
+
+Question 7: Which TCP ports do SSH and Telnet use?
+
+* SSH: TCP port 22.
+* Telnet: TCP port 23.
+
+7. Final summary to remember for your exam
+
+Concept	Important answer
+SSH	Secure remote access
+SSH port	TCP 22
+Telnet	Unencrypted remote access
+Telnet port	TCP 23
+In-band	Uses the normal network
+Out-of-band	Uses a separate management connection
+Console cable	Out-of-band management
+shutdown	Disables an interface
+no shutdown	Enables an interface
+transport input ssh	Allows SSH only
+
+stpe 3
+a) Employee working from home needs access to the office file server
+
+Answer: Client-to-site VPN (IPsec or TLS).
+
+Explanation: It allows an employee to securely access the company’s internal network from home.
+
+(b) A branch office must be permanently connected to the head office
+
+Answer: Site-to-site VPN (IPsec).
+
+Explanation: It securely connects two office networks through their routers or firewalls.
+
+(c) A contractor uses a borrowed laptop and cannot install software
+
+Answer: Clientless VPN over HTTPS (TCP port 443).
+
+Explanation: The contractor accesses the company intranet using a web browser without installing VPN software.
+
+(d) A router’s Internet connection is down and you must fix it
+
+Answer: Out-of-band management (console connection).
+
+Explanation: It allows an administrator to manage the router through a separate connection, even when the network is down.
+
+(e) A script must update firewall rules on 200 cloud firewalls
+
+Answer: API over HTTPS (TCP port 443).
+
+Explanation: An API allows scripts to automatically configure multiple firewalls without manual intervention.
+
+(f) Administrators must access DMZ servers, with every session logged
+
+Answer: Jump box (bastion host), using SSH (TCP port 22) or RDP (TCP port 3389).
+
+Explanation: Administrators connect to a secure jump box first. Their access to the DMZ servers can then be monitored and recorded.
+
+Quick revision for your exam
+
+Method	Purpose
+Client-to-site VPN	Employee working remotely
+Site-to-site VPN	Connect two offices
+Clientless VPN	Browser-based access
+Out-of-band	Access when the network fails
+API	Automate firewall configuration
+Jump box	Secure administrator access
+
+Remember:
+
+* SSH = TCP port 22.
+* Telnet = TCP port 23.
+* HTTPS = TCP port 443.
+* RDP = TCP port 3389.
+* IPsec = VPN security protocol.
+
+
+Step 4 – Place a Jump Box
+
+1. Network diagram (Answer)
+
+You can copy this diagram into your exercise:
+
+       ADMINS
+   (Internal Zone)
+          |
+          |
+     [ FIREWALL ]
+          |
+          v
+      [ JUMP BOX ]
+          |
+          |
+     [ FIREWALL ]
+          |
+          v
+    DMZ (Screened Subnet)
+          |
+          |
+    [ PUBLIC WEB SERVER ]
+
+2. Explanation (English)
+
+A jump box is a secure computer used by administrators to access servers in the DMZ.
+
+Administrators must connect to the jump box first using SSH or RDP. From the jump box, they can access the DMZ web server.
+
+The firewall only allows SSH or RDP connections to the DMZ from the jump box.
+
+3. Specific benefit (Write this sentence in your assignment)
+
+Answer:
+
+“The jump box provides a central point for monitoring, logging, and controlling administrator access. It ensures that all administrative sessions are recorded and prevents administrators from connecting directly to DMZ servers.”
+
+4. Important points to remember
+
+* Jump box: Secure access point.
+* DMZ: Network zone containing public-facing servers.
+* SSH: TCP port 22.
+* RDP: TCP port 3389.
+* Firewall: Controls and restricts access.
+
