@@ -1,1 +1,461 @@
+stpe 1
+[17:48, 12/24/2026] Eli_dirdan: What does this exercise prove?
+The exercise proves three important networking concepts:
+A Layer 2 switch can forward Ethernet frames without IP addresses on its physical ports.
+An SVI (Switch Virtual Interface) provides the management IP address.
+Two switches on the same subnet can communicate without a default gateway.
+Important commands to remember
+[17:48, 12/24/2026] Eli_dirdan: Command Purpose
+ping 192.168.10.18 Test SW1 to SW2
+ping 192.168.10.17 Test SW2 to SW1
+show ip interface brief Check interface IP addresses and status
+ping 192.168.10.30 Test gateway connectivity
 
+Step 2 – Forward, Flood or Filter
+
+Objective: Understand how a Cisco switch decides what to do with an incoming Ethernet frame using its MAC address table.
+
+1. What is this exercise about?
+
+This exercise is done on paper. You do not need Packet Tracer or SW1/SW2.
+
+You will use the MAC address table from the book’s example to decide whether the switch should:
+
+* Forward
+* Flood
+* Filter
+
+2. Understand the three rules
+
+A. FORWARD
+
+When the destination MAC address is already known and associated with a different port:
+
+- The switch sends the frame only through the destination port.
+
+Example: Destination MAC is on Fa0/3 → Forward through Fa0/3.
+
+B. FLOOD
+
+When the destination MAC address is unknown:
+
+* The switch sends the frame through all ports except the port where it arrived.
+* This helps the switch reach a destination it has not yet learned.
+
+C. FILTER
+
+When the destination MAC address is associated with the same port where the frame arrived:
+
+* The switch does not forward the frame.
+* It drops or filters the frame because sending it back through the same port is unnecessary.
+
+3. Important exam table
+
+Situation	Switch action
+Destination MAC known on another port	FORWARD
+Destination MAC unknown	FLOOD
+Destination MAC on incoming port	FILTER
+
+4. Important command
+
+To display the MAC address table on a Cisco switch, use:
+
+show mac address-table
+
+This command shows which MAC addresses are associated with which switch ports.
+
+5. What you need to do next
+
+Your screenshot only shows the first two rows of the exercise. It does not show the complete MAC address table from the book.
+
+Please send me:
+
+* The complete MAC address table (Key Code section).
+* The remaining rows of the exercise.
+
+I can then give you the exact answers for each row, explaining whether the switch should FORWARD, FLOOD, or FILTER.
+
+Remember for your exam: Known = Forward. Unknown = Flood. Same port = Filter.
+Step 2 – Checking the Switch’s MAC Address Table
+
+Objective: Learn how a Cisco switch identifies devices and associates their MAC addresses with physical ports.
+
+1. Command to enter
+
+On SW1 → CLI, type:
+
+show mac address-table
+
+This command displays the MAC addresses learned by the switch and the ports associated with them.
+
+2. Expected results on SW1
+
+According to your course material:
+
+Device	MAC address learned on
+PC0	Fa0/1
+PC2	Gi0/1
+SW2 (own MAC addresses)	Gi0/1
+
+Important: PC1 and PC3 do not appear yet because they have not sent any frames.
+
+3. Why are some MAC addresses missing?
+
+A switch learns a MAC address when it receives a frame from that device.
+
+For example:
+
+* PC0 sends a frame → SW1 learns PC0’s MAC address on Fa0/1.
+* PC2 sends a frame → SW1 learns PC2’s MAC address on Gi0/1.
+* PC1 has not sent anything → Its MAC address is not learned yet.
+
+4. What about SW2?
+
+You can optionally run the same command on SW2:
+
+show mac address-table
+
+You should see:
+
+* PC2’s MAC address on Fa0/1.
+* PC0’s MAC address on Gi0/1 (the uplink to SW1).
+
+The same MAC address can appear on different ports in different switches because each switch learns addresses based on the port where the frame arrives.
+
+5. Important concepts for your exam
+
+Term	Meaning
+MAC address table	Stores learned MAC addresses
+Fa0/1	FastEthernet port 0/1
+Gi0/1	GigabitEthernet port 0/1
+Learning	Recording a source MAC address
+Uplink	Connection between two switches
+STP	Prevents switching loops
+
+Remember these three rules:
+
+* A switch learns the source MAC address.
+* It records the port where the frame arrived.
+* It uses the destination MAC address to decide where to forward the frame.
+
+Key exam point
+
+A switch learns from the SOURCE MAC address, not the destination MAC address.
+
+Step 3 – Create VLANs and a Trunk
+
+Objective: Learn how to create VLANs, assign switch ports to VLANs, configure trunk links, and understand communication between different VLANs.
+
+1. What is a VLAN?
+
+A VLAN (Virtual Local Area Network) divides a physical network into separate logical networks.
+
+For this exercise, you will create:
+
+* VLAN 10 – STAFF
+* VLAN 20 – GUEST
+
+A VLAN is a separate broadcast domain. Devices in different VLANs cannot communicate directly without routing.
+
+2. Configure SW1
+
+Open SW1 → CLI.
+
+First, enter privileged mode:
+
+enable
+
+Enter your enable secret password (class123).
+
+Your prompt must end with SW1#.
+
+Then paste:
+
+configure terminal
+vlan 10
+name STAFF
+exit
+vlan 20
+name GUEST
+exit
+interface fa0/1
+switchport mode access
+switchport access vlan 10
+exit
+interface fa0/2
+switchport mode access
+switchport access vlan 20
+exit
+interface range gi0/1-2
+switchport mode trunk
+exit
+end
+
+3. Configure SW2
+
+Do the same on SW2 → CLI.
+
+enable
+
+Enter your password, then:
+
+configure terminal
+vlan 10
+name STAFF
+exit
+vlan 20
+name GUEST
+exit
+interface fa0/1
+switchport mode access
+switchport access vlan 10
+exit
+interface fa0/2
+switchport mode access
+switchport access vlan 20
+exit
+interface range gi0/1-2
+switchport mode trunk
+exit
+end
+
+Important: Both switches need VLAN 10 and VLAN 20 configured.
+
+4. Verify your configuration
+
+On both switches, enter:
+
+Check VLANs:
+
+show vlan brief
+
+You should see:
+
+VLAN	Name	Port
+10	STAFF	Fa0/1
+20	GUEST	Fa0/2
+
+Check trunk links:
+
+show interfaces trunk
+
+You should see Gi0/1 and Gi0/2 configured as trunk ports, subject to the lab’s STP state and link status.
+
+5. Test connectivity (PING)
+
+According to your course material, these are the expected results:
+
+Ping test	Expected result	Reason
+PC0 → PC2 (172.16.10.20)		Both are in VLAN 10
+PC1 → PC3 (172.16.20.20)		Both are in VLAN 20
+PC0 → PC1 (172.16.20.10)		Different VLANs
+SW1 → SW2 (192.168.10.18)		Management remains in VLAN 1
+
+6. Important experiment: Why does PC0 → PC1 fail?
+
+Your course asks you to perform an additional test.
+
+Change PC1’s IP address to:
+
+172.16.10.30
+
+Keep PC1 connected to Fa0/2, which belongs to VLAN 20.
+
+Now ping PC0 again.
+
+Expected result: The ping still fails.
+
+Why?
+
+Because even though PC1 now has an IP address in VLAN 10’s subnet, it physically remains in VLAN 20.
+
+Its ARP broadcast cannot cross into VLAN 10.
+
+This proves that the VLAN, not just the IP address, determines the broadcast domain.
+
+After the test, change PC1’s IP address back to:
+
+172.16.20.10
+
+7. Important exam revision
+
+Term	Meaning
+VLAN	Separates a network into logical networks
+VLAN 10	STAFF
+VLAN 20	GUEST
+Access port	Carries traffic for one VLAN
+Trunk port	Carries traffic for multiple VLANs
+802.1Q	Adds VLAN tags to Ethernet frames
+Inter-VLAN routing	Allows communication between different VLANs
+ARP	Discovers the MAC address associated with an IP address
+
+Remember these five rules for your exam
+
+* Access port = One VLAN.
+* Trunk port = Multiple VLANs.
+* Same VLAN = Communication is possible.
+* Different VLANs = Routing is required.
+* A trunk does not automatically allow communication between VLANs.
+
+The most important lesson: VLANs create separate broadcast domains. A router or Layer 3 switch is needed to communicate between them.
+
+
+Step 4 – Spanning Tree Protocol (STP): Answers
+
+4A – Read the book’s output
+
+1. Which switch is the root bridge? The root bridge is 000d.29bd.4b80.
+
+2. What is its priority? 32769 (default priority 32768 + VLAN 1).
+
+3. Is S1 the root bridge? No. S1 is not the root bridge because its Bridge ID is different and its priority is higher (49153).
+
+4. Which is S1’s root port? Po1 (Port-channel 1).
+
+5. What is the total path cost to the root? 3012.
+
+4B – Find the root and blocked port in your lab
+
+On SW2 (the non-root switch):
+
+Interface	Role	State
+Fa0/1	Designated	Forwarding
+Gi0/1	Root	Forwarding
+Gi0/2	Alternate	Blocking
+
+Why is Gi0/1 the root port instead of Gi0/2?
+
+Both uplinks have the same path cost (4) and connect to the same neighbouring switch. STP uses the lowest port ID as the tie-breaker.
+
+* Gi0/1 = 128.25
+* Gi0/2 = 128.26
+
+Therefore, Gi0/1 wins and becomes the root port, while Gi0/2 becomes the alternate (blocked) port.
+
+Why is STP important?
+
+Without STP, redundant links could create network loops, causing broadcast storms and MAC address table instability.
+
+Key points to remember for the exam:
+
+* Root bridge: the central reference point selected by STP.
+* Root port: the best path towards the root bridge.
+* Designated port: forwards traffic on a network segment.
+* Alternate port: provides a backup path and remains blocking.
+* Forwarding: sends and receives data.
+* Blocking: prevents switching loops.
+
+
+Step 5 – Port Security (Objective 4.3)
+
+1. Configuration on SW1
+
+Enter the following commands on SW1:
+
+enable
+configure terminal
+interface fastEthernet 0/1
+switchport mode access
+switchport port-security
+switchport port-security maximum 1
+switchport port-security violation shutdown
+switchport port-security mac-address sticky
+end
+
+2. Verify the configuration
+
+Run:
+
+show port-security interface fastEthernet 0/1
+
+Expected results:
+
+Setting	Expected value
+Port Security	Enabled
+Port Status	Secure-up
+Violation Mode	Shutdown
+Maximum MAC Addresses	1
+Total MAC Addresses	1
+Security Violation Count	0
+
+3. What does Port Security protect against?
+
+Port Security is a network access control mechanism that restricts which devices can connect to a switch port using their MAC addresses.
+
+* Rogue devices: Prevents unauthorized devices from connecting to the network.
+* MAC flooding: Prevents attackers from introducing multiple fake MAC addresses through a secured port.
+* Violation shutdown: Automatically disables the port when an unauthorized MAC address is detected.
+
+4. Compare Port Security, MAC Filtering and 802.1X
+
+Security method	Explanation
+Port Security	Limits the number of MAC addresses allowed on a switch port.
+MAC Filtering	Allows or blocks devices based on a predefined MAC address list.
+802.1X	Requires user or device authentication before granting network access.
+
+5. Important exam point
+
+802.1X is the strongest of the three methods because it requires authentication before allowing network access.
+
+Port Security protects the switch port by limiting MAC addresses, while MAC Filtering uses an allow-list.
+
+Expected conclusion
+
+Port Security successfully limits SW1 Fa0/1 to one MAC address. If a second unauthorized MAC address appears, the switch shuts down the port (err-disabled), preventing unauthorized access.
+
+
+Answer: VLAN Hopping and Network Hardening
+
+1. What is VLAN hopping?
+
+VLAN hopping is a network attack that allows an attacker to access traffic from another VLAN without passing through a router.
+
+There are two main types:
+
+2. Switch Spoofing
+
+An attacker pretends to be a switch and negotiates a trunk connection to gain access to multiple VLANs.
+
+Prevention: Configure all user ports in access mode instead of trunk mode.
+
+3. Double Tagging
+
+An attacker sends a frame containing two 802.1Q VLAN tags. The first switch removes the outer tag, allowing the second switch to forward the frame into the VLAN specified by the inner tag.
+
+Prevention: Change the native VLAN to an unused VLAN, such as VLAN 99, and ensure no user ports belong to it.
+
+4. Disabling Unused Ports
+
+Unused switch ports should be disabled to prevent unauthorized devices from connecting to the network.
+
+Place unused ports in VLAN 999 (PARKING) and shut them down.
+
+Cisco Configuration Commands
+
+Run these commands on both SW1 and SW2:
+
+enable
+configure terminal
+vlan 99
+name NATIVE
+vlan 999
+name PARKING
+interface range gigabitEthernet 0/1 - 2
+switchport trunk native vlan 99
+exit
+interface range fastEthernet 0/3 - 24
+switchport mode access
+switchport access vlan 999
+shutdown
+exit
+end
+write memory
+
+5. Final Explanation
+
+* Switch spoofing: Prevented by configuring user ports as access ports.
+* Double tagging: Prevented by changing the native VLAN to VLAN 99, which is not used by end devices.
+* Unused ports: Disabled and assigned to VLAN 999 (PARKING).
+* Security benefit: These configurations reduce unauthorized network access and protect the network against VLAN hopping attacks.
+
+Conclusion: VLAN hopping can be prevented through proper switch port configuration, changing the native VLAN, and disabling unused ports
