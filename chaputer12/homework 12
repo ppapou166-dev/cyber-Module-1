@@ -1,1 +1,338 @@
+Step 1: Identify a standard from its spec sheet
+
+Question 1:
+
+“5 GHz, 54 Mbps maximum, 25–75 ft indoor range.”
+
+Explication en français :
+
+* 5 GHz : indique la fréquence utilisée par le Wi-Fi.
+* 54 Mbps : indique la vitesse maximale de transmission des données.
+* 25–75 ft : indique la portée intérieure du réseau.
+
+Ces caractéristiques correspondent à la norme 802.11a.
+
+Answer 1
+
+802.11a
+
+Question 2:
+
+“2.4/5/6 GHz, 3.5+ Gbps, also called Wi-Fi 6E.”
+
+Explication en français :
+
+* 2.4 GHz, 5 GHz et 6 GHz : ce sont les trois bandes de fréquences utilisées.
+* 3.5+ Gbps : indique une vitesse de transmission très élevée.
+* Wi-Fi 6E : est une extension du Wi-Fi 6 qui permet également d’utiliser la bande 6 GHz.
+
+La norme correspondante est 802.11ax.
+
+Answer 2
+
+802.11ax
+
+Final answers to write in English
+
+1. 802.11a — The only 5 GHz standard with a maximum speed of 54 Mbps and an indoor range of 25–75 ft.
+
+2. 802.11ax — Also known as Wi-Fi 6 and Wi-Fi 6E when it includes the 6 GHz band. It supports 2.4 GHz, 5 GHz and 6 GHz frequencies, with speeds of 3.5+ Gbps.
+
+STEP 2: Check two pairs of channels for overlap
+
+Question: Do Channel 2 and Channel 9 overlap? Do Channel 3 and Channel 8 overlap?
+
+Explanation
+
+Wi-Fi channels use frequencies. To calculate the centre frequency, use this formula:
+
+2407 + (5 \times \text{Channel number})
+
+The rule is:
+
+* If the difference is less than 22 MHz, the channels overlap.
+* If the difference is 22 MHz or more, the channels do not overlap.
+
+Pair 1: Channel 2 and Channel 9
+
+* Channel 2 = 2407 + (5 × 2) = 2417 MHz.
+* Channel 9 = 2407 + (5 × 9) = 2452 MHz.
+* Difference = 2452 − 2417 = 35 MHz.
+
+35 is greater than 22, so there is no overlap.
+
+Pair 2: Channel 3 and Channel 8
+
+* Channel 3 = 2407 + (5 × 3) = 2422 MHz.
+* Channel 8 = 2407 + (5 × 8) = 2447 MHz.
+* Difference = 2447 − 2422 = 25 MHz.
+
+25 is greater than 22, so there is no overlap.
+
+Final answer – Step 2
+
+Neither pair overlaps. Channel 2 and Channel 9 do not overlap, and Channel 3 and Channel 8 do not overlap.
+
+STEP 3: Choose PSK or Enterprise
+
+Question: Choose the correct security method for each situation.
+
+1. Coffee shop
+
+Explanation:
+
+A small coffee shop wants to offer free guest Wi-Fi. Customers must see a page asking them to accept the terms and conditions.
+
+This is called a Captive Portal.
+
+* PSK means Pre-Shared Key (a shared Wi-Fi password).
+* A captive portal is a webpage that appears when customers connect to guest Wi-Fi.
+* The guest network should be separate from the shop’s private devices.
+
+Answer 1
+
+PSK (or Open) with a Captive Portal on a Guest Network.
+
+2. Company with 200 employees
+
+Explanation:
+
+Each employee needs their own username and password.
+
+The company also wants to disable one employee’s access immediately when they leave.
+
+Enterprise security is the correct choice because:
+
+* Every employee has individual login credentials.
+* Each account can be disabled separately.
+* It uses 802.1X authentication with a RADIUS server.
+
+Answer 2
+
+WPA2/WPA3 Enterprise (802.1X with a RADIUS server).
+
+STEP 4: Run a Wi-Fi analyzer on your own network
+
+Objective: Identify information about your Wi-Fi connection and nearby networks.
+
+Explanation
+
+You need to use Windows Command Prompt to inspect your Wi-Fi network.
+
+Step 1: Open Command Prompt
+
+Press the Windows key, type CMD, and open Command Prompt.
+
+Step 2: Enter the first command
+
+netsh wlan show interfaces
+
+This command displays information about your connected Wi-Fi network:
+
+Term	Meaning
+SSID	Wi-Fi network name
+BSSID	MAC address of the access point
+Radio type	Wi-Fi standard (802.11ac, 802.11ax, etc.)
+Band	Frequency (2.4 GHz or 5 GHz)
+Channel	Wi-Fi channel number
+Authentication	Security type (WPA2, WPA3, etc.)
+Signal	Wi-Fi signal strength (%)
+
+Step 3: Enter the second command
+
+netsh wlan show networks mode=bssid
+
+This command displays all nearby Wi-Fi networks, including their channels and BSSIDs.
+
+Important terms to remember
+
+* SSID: The name of a Wi-Fi network.
+* BSSID: The MAC address of a Wi-Fi access point.
+* ESSID: A network name that can be shared by multiple access points.
+* Channel overlap: When Wi-Fi channels interfere with each other.
+* Wi-Fi Analyzer: A tool used to identify nearby networks and channel interference.
+
+Final answer – Step 4
+
+The expected result is to identify your connected network’s SSID, BSSID, radio type, band, channel, authentication and signal strength.
+
+You must also count the nearby networks using 2.4 GHz and identify their channels.
+
+Important exam tip: On the 2.4 GHz band, channels 1, 6 and 11 do not overlap. They are commonly used to reduce Wi-Fi interference.
+
+Quick revision for your exam
+
+Step	Important answer
+Step 2	Neither pair overlaps.
+Step 3 – Coffee shop	PSK or Open + Captive Portal
+Step 3 – Company	WPA2/WPA3 Enterprise + 802.1X + RADIUS
+Step 4	netsh wlan show interfaces
+Step 4	netsh wlan show networks mode=bssid
+2.4 GHz	Channels 1, 6 and 11 do not overlap.
+
+STEP 5: Design an AP deployment for a 3-floor office
+
+What is the question asking?
+
+You have a three-floor office. You must design a Wi-Fi network with:
+
+* Three Access Points (APs), one on each floor.
+* The same Wi-Fi network name (SSID).
+* Different Wi-Fi channels to avoid interference.
+* Enough signal overlap so users can move between floors without losing connection.
+
+1. Which channels should you use?
+
+Use channels 1, 6 and 11.
+
+* Floor 1: Channel 1.
+* Floor 2: Channel 6.
+* Floor 3: Channel 11.
+
+These channels do not overlap on the 2.4 GHz band, which reduces interference.
+
+2. What is roaming?
+
+Roaming means moving from one Access Point to another without losing your Wi-Fi connection.
+
+For example, an employee moves from the first floor to the second floor. Their device should automatically connect to the next AP.
+
+The coverage areas should overlap by at least 10%, according to the exercise.
+
+3. Autonomous or Lightweight APs?
+
+* Autonomous AP: Each Access Point is configured separately.
+* Lightweight AP: Access Points are managed centrally by a wireless controller.
+
+For a small office with three APs, autonomous APs are acceptable. However, lightweight APs are better when the company grows because they allow central management.
+
+4. What is Band Steering?
+
+Band steering encourages compatible devices to connect to the 5 GHz band instead of 2.4 GHz.
+
+This helps reduce congestion and improve speed.
+
+Final answer – Step 5
+
+Write this in English:
+
+* Use three Access Points, one per floor.
+* Use channels 1, 6 and 11 to avoid channel overlap.
+* All Access Points must have the same SSID and security settings.
+* Provide at least 10% cell overlap to allow smooth roaming between floors.
+* Autonomous APs are suitable for a small office, but lightweight APs are better for larger networks because they are centrally managed.
+* Band steering encourages dual-band devices to use 5 GHz, improving performance and reducing congestion on 2.4 GHz.
+
+STEP 6: Troubleshoot five wireless complaints
+
+What is the question asking?
+
+You must identify the most likely Wi-Fi problem in each situation (a, b, c, d and e).
+
+(a) Laptops work near the AP but keep dropping in the far corner of the office.
+
+Explanation:
+
+The Wi-Fi signal is strong near the Access Point but weak in the far corner.
+
+Possible causes include:
+
+* Distance from the AP.
+* Walls or physical obstacles.
+* Poor wireless coverage.
+
+Answer (a)
+
+Insufficient wireless coverage / signal degradation.
+
+Solution: Add another Access Point or move the existing AP.
+
+(b) Two neighbouring APs are set to channels 3 and 5 and both are slow.
+
+Explanation:
+
+Channels 3 and 5 are too close to each other.
+
+Their frequencies overlap, causing interference and reducing Wi-Fi performance.
+
+Answer (b)
+
+Interference from channel overlap.
+
+Solution: Use non-overlapping channels 1, 6 and 11.
+
+(c) Users lose connection every time they walk from one floor to the next.
+
+Explanation:
+
+When users move between floors, their devices should switch automatically from one AP to another.
+
+If they lose connection, roaming may not be configured correctly.
+
+Possible causes:
+
+* Different SSIDs on each floor.
+* Different security settings.
+* Insufficient cell overlap.
+
+Answer (c)
+
+Roaming misconfiguration.
+
+Solution: Use the same SSID and security settings on all APs and ensure sufficient cell overlap.
+
+(d) A second network called “CoffeeShop-WiFi”, with no password, appears next to the real one.
+
+Explanation:
+
+Someone may have created a fake Wi-Fi network using the same name as the legitimate network.
+
+This is called an Evil Twin attack.
+
+The attacker may try to trick users into connecting to the fake network.
+
+Answer (d)
+
+An Evil Twin attack.
+
+Solution: Do not connect to the suspicious network. Report it to the network administrator.
+
+(e) Someone plugged a home router into a wall socket in the boardroom.
+
+Explanation:
+
+Someone connected an unauthorized wireless Access Point to the company’s internal network.
+
+This is called a Rogue AP.
+
+It creates a security risk because unauthorized people could gain access to the internal network.
+
+Answer (e)
+
+A Rogue Access Point (Rogue AP).
+
+Solution: Remove the unauthorized AP and use port security and 802.1X authentication on wall sockets.
+
+Quick revision for your exam
+
+Question	Correct answer
+Step 5 – Channels	1, 6 and 11
+Step 5 – Roaming	Same SSID and at least 10% cell overlap
+Step 5 – AP management	Autonomous or Lightweight
+Step 5 – Band steering	Encourages devices to use 5 GHz
+Step 6 (a)	Insufficient wireless coverage
+Step 6 (b)	Channel overlap interference
+Step 6 (c)	Roaming misconfiguration
+Step 6 (d)	Evil Twin attack
+Step 6 (e)	Rogue AP
+
+Important terms to memorize
+
+* AP: Access Point.
+* SSID: Wi-Fi network name.
+* Roaming: Moving between Access Points without losing connection.
+* Interference: Signals disturbing each other.
+* Evil Twin: A fake Wi-Fi network pretending to be legitimate.
+* Rogue AP: An unauthorized Access Point.
+* Band Steering: Encouraging devices to connect to 5 GHz.
 
